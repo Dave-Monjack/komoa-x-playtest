@@ -7,8 +7,8 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="theme-color" content="#091419" />
-    <meta name="game-base" content="game.html" />
-    <title>KOMOA-X • Choose your sport</title>
+    <meta name="game-base" content="game76.html" />
+    <title>KOMOA-X • Choose your game</title>
     <style>
       * {
         box-sizing: border-box;
@@ -385,35 +385,43 @@
           font-size: 9px;
         }
       }
+      .grid { grid-auto-rows: minmax(0, 1fr); min-height: 0; }
+      .grid a:first-child { border: 2px solid #ff822c; }
+      @media (max-width: 680px) {
+        .grid a { padding: 9px; }
+        .grid strong { font-size: clamp(14px, 4vw, 19px); }
+        .grid small { font-size: 9px; letter-spacing: .02em; }
+      }
+      @media (max-height: 420px) {
+        main { padding-block: 7px; gap: 7px; }
+        .grid strong { font-size: clamp(14px, 2.1vw, 18px); }
+        #all { padding: 8px 12px; }
+      }
     </style>
   </head>
   <body>
     <main>
       <header>
         <h1>KOMOA<i>-X</i></h1>
-        <span>Choose your sport</span>
+        <span>Choose your game</span>
       </header>
       <div class="grid">
-        <a href="#parkour" style="--image: url(london.webp)"
-          ><b>01</b><span>▶</span>
-          <div><strong>Parkour</strong><small>London rooftops</small></div></a
-        >
-        <a href="#snow" style="--image: url(alpine.webp)"
-          ><b>02</b><span>▶</span>
-          <div>
-            <strong>Snowboarding</strong><small>Alpine descent</small>
-          </div></a
-        >
-        <a href="#bike" style="--image: url(canada.webp)"
-          ><b>03</b><span>▶</span>
-          <div>
-            <strong>Mountain biking</strong><small>Canadian downhill</small>
-          </div></a
-        >
-        <a href="#enduro" style="--image: url(enduro.webp)"
-          ><b>04</b><span>▶</span>
-          <div><strong>Endurocross</strong><small>Four sections</small></div></a
-        >
+        <a href="#enduro" style="--image: url(enduro.webp)">
+          <b>01</b><span aria-hidden="true">▶</span>
+          <div><strong>Endurocross</strong><small>Forest Assault</small></div>
+        </a>
+        <a href="#bike" style="--image: url(canada.webp)">
+          <b>02</b><span aria-hidden="true">▶</span>
+          <div><strong>Mountain biking</strong><small>Canadian downhill</small></div>
+        </a>
+        <a href="#snow" style="--image: url(alpine.webp)">
+          <b>03</b><span aria-hidden="true">▶</span>
+          <div><strong>Snowboarding</strong><small>Pine Ridge</small></div>
+        </a>
+        <a href="#parkour" style="--image: url(london.webp)">
+          <b>04</b><span aria-hidden="true">▶</span>
+          <div><strong>Parkour</strong><small>London rooftops</small></div>
+        </a>
       </div>
       <footer>
         <a id="all" href="#all"
@@ -425,7 +433,7 @@
     </main>
     <section id="stage" hidden>
       <nav>
-        <button id="home">‹ Sports</button>
+        <button id="home">‹ All games</button>
         <div id="label"></div>
         <button id="again">Reload ↻</button>
       </nav>
@@ -448,7 +456,7 @@
       import { Tour, order } from './challenge.js';
       const routes = new Map([
         ['parkour', ['London rooftops', 'roof']],
-        ['snow', ['Alpine descent', 'snowboard&view=3d']],
+        ['snow', ['Pine Ridge', 'snowboard&view=3d']],
         ['bike', ['Canadian downhill', 'mtb']],
         ['enduro', ['Endurocross', 'enduro']],
         ['cedar', ['Cedar Gap', 'mtb&trail=cedar']],
@@ -545,7 +553,7 @@
           return;
         }
         if (!selected) {
-          document.title = 'KOMOA-X • Choose your sport';
+          document.title = 'KOMOA-X • Choose your game';
           return;
         }
         const [title, route] = selected;
