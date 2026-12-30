@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+  <head><meta name="robots" content="noindex,nofollow">
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#091419" />
+    <meta name="game-base" content="game89.html" />
+    <title>KOMOA-X • Choose your game</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+      }
+      body {
+        margin: 0;
+        color: white;
+        background: #091419;
+        font:
+          600 15px Arial,
+          sans-serif;
+        user-select: none;
+      }
+      a,
+      button {
+        font: inherit;
+        color: inherit;
+        text-decoration: none;
+        touch-action: manipulation;
+        cursor: pointer;
+      }
+      button {
+        border: 0;
+        background: transparent;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      main {
+        margin: auto;
+        max-width: 1260px;
+        height: 100vh;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        gap: clamp(8px, 2.5vh, 24px);
+        padding: max(12px, env(safe-area-inset-top))
+          max(18px, env(safe-area-inset-right))
+          max(12px, env(safe-area-inset-bottom))
+          max(18px, env(safe-area-inset-left));
+      }
+      header,
+      footer,
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      h1 {
+        font-weight: 1000;
+        font-style: italic;
+        font-size: clamp(24px, 7vh, 46px);
+        letter-spacing: -0.07em;
+        margin: 0;
+      }
+      i,
+      em {
+        color: #ff7928;
+      }
+      header span,
+      small,
+      footer em {
+        font-size: clamp(10px, 1.28vw, 14px);
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+        font-weight: 800;
+      }
+      header span {
+        color: #c2d1d5;
+      }
+      .grid {
+        flex: 1;
+        min-height: 184px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(7px, 1.25vw, 16px);
+      }
+      .grid a {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid #ffffff30;
+        border-radius: 15px;
+        background: #1b2c32;
+        isolation: isolate;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: clamp(10px, 1.5vw, 22px);
+      }
+      .grid a:before,
+      .grid a:after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+      }
+      .grid a:before {
+        background: var(--image) center 35% / cover;
+        transition: transform 0.25s;
+      }
+      .grid a:after {
+        background: linear-gradient(
+          180deg,
+          #02101773,
+          transparent 31%,
+          #07121615 45%,
+          #061019de 83%,
+          #061019 100%
+        );
+      }
+      .grid a:is(:hover, :focus-visible) {
+        border-color: #ff8529;
+      }
+      .grid a:is(:hover, :focus-visible):before {
+        transform: scale(1.045);
+      }
+      .grid a:active {
+        transform: scale(0.98);
+      }
+      b {
+        font-size: clamp(21px, 3.4vw, 44px);
+        letter-spacing: -0.07em;
+        font-style: italic;
+        line-height: 1;
+        text-shadow: 0 2px 7px #0008;
+      }
+      strong {
+        display: block;
+        font-size: clamp(15px, 2.13vw, 30px);
+        letter-spacing: -0.046em;
+        font-weight: 900;
+        line-height: 1.08;
+        margin-bottom: 5px;
+      }
+      small {
+        font-size: clamp(9px, 1.18vw, 14px);
+        letter-spacing: 0.065em;
+        color: #ffd0a5;
+      }
+      .grid a span {
+        position: absolute;
+        top: 12px;
+        right: 12px;
+        display: grid;
+        place-items: center;
+        width: clamp(25px, 3.7vw, 40px);
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: #ff7822;
+        color: #13171b;
+        font-size: 13px;
+        padding-left: 2px;
+      }
+      footer {
+        min-height: 40px;
+        font-size: 13px;
+        color: #abbfc5;
+      }
+      footer a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border: 1px solid #46595e;
+        background: #15272e;
+        border-radius: 24px;
+        color: white;
+      }
+      footer em {
+        font-size: 10px;
+      }
+      #stage {
+        position: fixed;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        background: #091419;
+      }
+      nav {
+        padding: env(safe-area-inset-top) max(12px, env(safe-area-inset-right))
+          0 max(12px, env(safe-area-inset-left));
+        font-size: 13px;
+      }
+      nav button {
+        padding: 0 6px;
+        min-height: 36px;
+        min-width: 72px;
+      }
+      #home {
+        color: #ff9e59;
+        text-align: left;
+      }
+      #again {
+        text-align: right;
+      }
+      #label {
+        color: #ccdbdf;
+      }
+      iframe {
+        width: 100%;
+        flex: 1;
+        min-height: 0;
+        border: none;
+      }
+      @media (max-aspect-ratio: 6/5) {
+        .grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          min-height: 345px;
+        }
+        main {
+          padding-inline: 12px;
+          gap: 12px;
+        }
+        header {
+          flex-wrap: wrap;
+        }
+        h1 {
+          font-size: clamp(25px, 7.5vw, 42px);
+        }
+        strong {
+          font-size: clamp(16px, 4.45vw, 29px);
+        }
+        small {
+          font-size: 10px;
+        }
+        footer {
+          flex-direction: column-reverse;
+          font-size: 12px;
+        }
+        footer a {
+          justify-content: center;
+          width: 100%;
+        }
+      }
+      @media (max-height: 360px) {
+        main {
+          gap: 6px;
+          padding-block: 6px;
+        }
+        .grid {
+          min-height: 155px;
+        }
+        footer a {
+          padding: 7px 12px;
+        }
+      }
+
+      #all,
+      .primary {
+        background: #ff822c;
+        border: 0;
+        color: #10191e;
+        font-size: 17px;
+        font-weight: 900;
+        border-radius: 12px;
+        padding: 12px 20px;
+        min-height: 44px;
+      }
+      #all small {
+        color: #402208;
+        font-size: 10px;
+      }
+      #all:active,
+      .primary:active {
+        background: #ffd099;
+      }
+      #label {
+        text-align: center;
+      }
+      #status {
+        padding: 10px;
+        text-align: center;
+        color: #ffd2ae;
+        font-size: 14px;
+      }
+      #results {
+        max-width: 850px;
+        width: 100%;
+        margin: auto;
+        overflow: auto;
+        padding: 12px clamp(12px, 3vw, 32px)
+          max(12px, env(safe-area-inset-bottom));
+        display: grid;
+        grid-template-columns: 1fr 1.1fr;
+        gap: 4vw;
+        align-items: center;
+      }
+      #results[hidden] {
+        display: none;
+      }
+      #results h2 {
+        font-size: clamp(24px, 4vw, 40px);
+        font-style: italic;
+        margin: 6px 0 12px;
+        letter-spacing: -0.05em;
+      }
+      #total {
+        font-size: clamp(38px, 7vw, 68px);
+        font-weight: 900;
+        font-style: italic;
+        display: block;
+        letter-spacing: -0.05em;
+        line-height: 1;
+        color: #ff8b3e;
+      }
+      #results p {
+        color: #bfcfd3;
+        font-size: 13px;
+        line-height: 1.4;
+        margin: 10px 0;
+      }
+      #board {
+        display: grid;
+        gap: 5px;
+      }
+      #board div {
+        background: #18282e;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        border-radius: 9px;
+        overflow: hidden;
+        padding-right: 12px;
+        font-size: clamp(12px, 1.7vw, 16px);
+        font-variant-numeric: tabular-nums;
+      }
+      #board img {
+        width: clamp(44px, 6vw, 65px);
+        height: clamp(37px, 10vh, 59px);
+        object-fit: cover;
+      }
+      #board span {
+        margin-left: auto;
+        color: #ffbb85;
+      }
+      #board .pending {
+        opacity: 0.55;
+      }
+      #advance {
+        width: 100%;
+        margin-top: 6px;
+      }
+      #reset {
+        font-size: 12px;
+        text-decoration: underline;
+        padding: 8px 0;
+        color: #cfdee2;
+      }
+      @media (max-aspect-ratio: 6/5) {
+        footer {
+          flex-direction: column;
+        }
+        #results {
+          grid-template-columns: 1fr;
+          gap: 10px;
+        }
+        #board img {
+          height: 50px;
+        }
+        #board div {
+          font-size: 15px;
+        }
+      }
+      @media (max-width: 480px) {
+        #label {
+          font-size: 11px;
+        }
+        #all {
+          font-size: 15px;
+        }
+        #all small {
+          font-size: 9px;
+        }
+      }
+      .grid { grid-auto-rows: minmax(0, 1fr); min-height: 0; }
+      .grid a:first-child { border: 2px solid #ff822c; }
+      @media (max-width: 680px) {
+        .grid a { padding: 9px; }
+        .grid strong { font-size: clamp(14px, 4vw, 19px); }
+        .grid small { font-size: 9px; letter-spacing: .02em; }
+      }
+      @media (max-height: 420px) {
+        main { padding-block: 7px; gap: 7px; }
+        .grid strong { font-size: clamp(14px, 2.1vw, 18px); }
+        #all { padding: 8px 12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>KOMOA<i>-X</i></h1>
+        <span>Choose your game</span>
+      </header>
+      <div class="grid">
+        <a href="#enduro" style="--image: url(enduro.webp)">
+          <b>01</b><span aria-hidden="true">▶</span>
+          <div><strong>Endurocross</strong><small>Forest Assault</small></div>
+        </a>
+        <a href="#bike" style="--image: url(canada.webp)">
+          <b>02</b><span aria-hidden="true">▶</span>
+          <div><strong>Mountain biking</strong><small>Canadian downhill</small></div>
+        </a>
+        <a href="#snow" style="--image: url(alpine.webp)">
+          <b>03</b><span aria-hidden="true">▶</span>
+          <div><strong>Snowboarding</strong><small>Pine Ridge</small></div>
+        </a>
+        <a href="#parkour" style="--image: url(london.webp)">
+          <b>04</b><span aria-hidden="true">▶</span>
+          <div><strong>Parkour</strong><small>London rooftops</small></div>
+        </a>
+      </div>
+      <footer>
+        <a id="all" href="#all"
+          ><span>▶</span> <span id="cta">Play All</span>
+          <small>4 SPORTS • 1 SCORE</small></a
+        >
+        <a href="#cedar"><em>Bonus ride</em> Cedar Gap　›</a>
+      </footer>
+    </main>
+    <section id="stage" hidden>
+      <nav>
+        <button id="home">‹ All games</button>
+        <div id="label"></div>
+        <button id="again">Reload ↻</button>
+      </nav>
+      <div id="status" role="status" hidden></div>
+      <section id="results" hidden aria-live="polite">
+        <div>
+          <small id="kicker"></small>
+          <h2 id="heading"></h2>
+          <span id="total"></span>
+          <p id="summary"></p>
+          <button id="reset">Start over</button>
+        </div>
+        <div>
+          <div id="board"></div>
+          <button id="advance" class="primary"></button>
+        </div>
+      </section>
+    </section>
+    <script type="module">
+      import { Tour, order } from './challenge.js';
+      const routes = new Map([
+        ['parkour', ['London rooftops', 'roof']],
+        ['snow', ['Pine Ridge', 'snowboard&view=3d']],
+        ['bike', ['Canadian downhill', 'mtb']],
+        ['enduro', ['Endurocross', 'enduro']],
+        ['cedar', ['Cedar Gap', 'mtb&trail=cedar']],
+      ]);
+      const main = document.querySelector('main'),
+        stage = document.querySelector('#stage');
+      const base = document.querySelector('meta[name="game-base"]').content;
+
+      const $ = (id) => document.getElementById(id);
+      const sports = [
+        'Parkour',
+        'Snowboarding',
+        'Mountain biking',
+        'Endurocross',
+      ];
+      const art = ['london', 'alpine', 'canada', 'enduro'];
+      const names = ['parkour', 'snow', 'bike', 'enduro'];
+      const storeKey = 'komoa.play-all.v1';
+      let tour = new Tour(),
+        timer,
+        active = null;
+      try {
+        tour = new Tour(JSON.parse(sessionStorage.getItem(storeKey)));
+      } catch {}
+      function persist() {
+        try {
+          sessionStorage.setItem(storeKey, JSON.stringify(tour.scores));
+        } catch {}
+      }
+      const fmt = (n) => n.toLocaleString('en-GB');
+      function teardown() {
+        clearTimeout(timer);
+        active?.remove();
+        active = null;
+        $('status').hidden = true;
+      }
+      function results() {
+        teardown();
+        const count = tour.scores.length;
+        const done = !tour.next;
+        $('results').hidden = false;
+        $('again').style.visibility = 'hidden';
+        $('label').textContent = 'KOMOA-X   /   PLAY ALL';
+        $('kicker').textContent = done
+          ? 'ALL FOUR SPORTS COMPLETE'
+          : 'STAGE ' + count + ' OF 4 COMPLETE';
+        $('heading').textContent = done
+          ? 'Combined score'
+          : sports[count - 1] + ' complete';
+        $('total').textContent = fmt(tour.total) + ' pts';
+        $('summary').textContent = done
+          ? 'Your four stage scores added together.'
+          : 'Running total · ' +
+            fmt(tour.scores[count - 1]) +
+            ' pts from ' +
+            sports[count - 1] +
+            '.';
+        $('board').replaceChildren();
+        sports.forEach((sport, i) => {
+          const row = document.createElement('div');
+          const img = new Image();
+          img.alt = '';
+          img.src = art[i] + '.webp';
+          const points = document.createElement('span');
+          points.textContent = i < count ? fmt(tour.scores[i]) : '—';
+          if (i >= count) row.className = 'pending';
+          row.append(img, sport, points);
+          $('board').append(row);
+        });
+        $('advance').textContent = done
+          ? 'Play All again'
+          : 'Next · ' + sports[count] + '  ›';
+        $('reset').hidden = done;
+        $('advance').focus();
+      }
+      function show() {
+        teardown();
+        $('results').hidden = true;
+        $('again').style.visibility = 'visible';
+        const hash = location.hash.slice(1),
+          all = hash === 'all';
+        const count = tour.scores.length;
+        $('cta').textContent = !count
+          ? 'Play All'
+          : tour.next
+            ? 'Resume Play All'
+            : 'Play All results';
+        const key = all ? names[count] : hash;
+        const selected = routes.get(key);
+        main.hidden = all || !!selected;
+        stage.hidden = !main.hidden;
+        if (all && !tour.next) {
+          results();
+          return;
+        }
+        if (!selected) {
+          document.title = 'KOMOA-X • Choose your game';
+          return;
+        }
+        const [title, route] = selected;
+        document.title = title + ' • KOMOA-X';
+        $('label').textContent = all
+          ? count +
+            1 +
+            '/4 · ' +
+            sports[count] +
+            ' · ' +
+            fmt(tour.total) +
+            ' pts'
+          : title;
+        $('again').textContent = all ? 'Retry ↻' : 'Reload ↻';
+        $('status').textContent = 'Loading ' + title + '…';
+        $('status').hidden = false;
+        const frame = document.createElement('iframe');
+        active = frame;
+        frame.title = title;
+        frame.src =
+          base + '?route=' + route + '&hub=1' + (all ? '&challenge=1' : '');
+        frame.style.visibility = 'hidden';
+        stage.append(frame);
+        timer = setTimeout(() => {
+          if (frame === active) {
+            $('status').textContent =
+              'Still loading. Retry or return to Sports.';
+            frame.style.visibility = 'visible';
+          }
+        }, 25000);
+      }
+      window.addEventListener('message', (event) => {
+        if (
+          !active ||
+          event.origin !== location.origin ||
+          event.source !== active.contentWindow
+        )
+          return;
+        const data = event.data;
+        if (data?.type === 'komoa:ready') {
+          clearTimeout(timer);
+          $('status').hidden = true;
+          active.style.visibility = 'visible';
+          active.focus();
+        } else if (
+          location.hash === '#all' &&
+          data?.type === 'komoa:finish' &&
+          tour.finish(data.sport, data.points)
+        ) {
+          persist();
+          results();
+        }
+      });
+      window.addEventListener('hashchange', show);
+      $('home').onclick = () => {
+        const wasAll = location.hash === '#all';
+        history.replaceState(null, '', location.pathname + location.search);
+        show();
+        if (wasAll) $('all').focus();
+      };
+      $('again').onclick = show;
+      $('advance').onclick = () => {
+        if (!tour.next) {
+          tour = new Tour();
+          persist();
+        }
+        show();
+      };
+      $('reset').onclick = () => {
+        if (confirm('Clear the completed scores and return to Parkour?')) {
+          tour = new Tour();
+          persist();
+          show();
+        }
+      };
+      show();
+    </script>
+  </body>
+</html>
